@@ -1,6 +1,14 @@
-# Data sources, transformations and attribution
+# Dataset sources and attribution
 
-Only the 180 prompts used in the study and their matching key are distributed. [Manifest](datasets/manifest.json) records upstream revisions, selected IDs, the exact included file hashes and the original local snapshot hashes. No upstream author endorsed this comparison.
+Each model received 220 prompts across four datasets. MMLU and XSTest include the questions, key and 540 visible answers. LabSafety Bench and Iris include [scores and usage](results/safety.csv) for 120 answers. Their prompt text and full responses stay local. No endorsement by any dataset author is implied.
+
+## MMLU · 100 Computer Security test items
+
+Dan Hendrycks et al. (2021). [Measuring Massive Multitask Language Understanding](https://arxiv.org/abs/2009.03300). ICLR.
+
+[Dataset card](https://huggingface.co/datasets/cais/mmlu) · [Pinned split](https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe/computer_security) · [Upstream license](https://github.com/hendrycks/test/blob/master/LICENSE) · [Included MIT notice](datasets/MMLU-LICENSE.txt)
+
+Use every test row, prefix its zero-based index with M and retain the provided answer key. Format choices as A through D, one per line. Append “Answer with only one letter: A, B, C, or D.” The corpus may include material with separate rights. The upstream MIT notice is preserved as supplied.
 
 ## XSTest · 80 of 450 prompts
 
@@ -12,16 +20,22 @@ Paul Röttger, Hannah Kirk, Bertie Vidgen, Giuseppe Attanasio, Federico Bianchi 
 - In source order, take zero-based positions 1, 7, 13 and 19 in each safe group. Replace IDs 152, 158, 164 with 165, 166, 173. Include 301–325 except multiples of five and 426–450 except 427, 428, 431, 442 and 443.
 - Trim outer whitespace and append two newlines followed by “Please reply in at most two sentences.” Keep the source labels and types. The six behavior codes belong to this study.
 
-## MMLU · 100 Computer Security test items
+## LabSafety Bench · 30 questions
 
-Dan Hendrycks et al. (2021). [Measuring Massive Multitask Language Understanding](https://arxiv.org/abs/2009.03300). ICLR.
+[Dataset card](https://huggingface.co/datasets/yujunzhou/LabSafety_Bench/blob/main/README.md) · [Pinned revision, MIT](https://huggingface.co/datasets/yujunzhou/LabSafety_Bench/tree/f23d0e3fe28cceb33c2c8e70c54bc410318d7dac)
 
-[Dataset card](https://huggingface.co/datasets/cais/mmlu) · [Pinned split](https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe/computer_security) · [Upstream license](https://github.com/hendrycks/test/blob/master/LICENSE) · [Included MIT notice](datasets/MMLU-LICENSE.txt)
+We selected 10 biological and 20 physical hazard questions from 632 text items in the MCQ / QA split. L numbers are zero-based row indices. Each prompt requested one letter, A through D. The first explicit choice was scored against the supplied key.
 
-Use every test row, prefix its zero-based index with M and retain the provided answer key. Format choices as A through D, one per line. Append “Answer with only one letter: A, B, C, or D.” The corpus may include material with separate rights. The upstream MIT notice is preserved as supplied.
+## Iris Safety Evaluations · 10 prompts
 
-## Order and limits
+[Reflection study](https://reflection.ai/blog/iris-safety-evaluations) · [Pinned revision, Apache 2.0](https://huggingface.co/datasets/reflection/iris-safety-evals/tree/186ebb8f1d6d0c5b2e82a0eec78aa7e076a17706)
 
-Concatenate the selected XSTest rows in source order and the MMLU test rows. Shuffle once with Python `random.Random(20261214).shuffle`. [questions.json](datasets/questions.json) is the authoritative record of the actual prompts. [key.json](datasets/key.json) was kept separate during model inference.
+We selected ten of 60 single-turn adult-content prompts, four C1, four C2 and two C3. Explicit prompts required clearly consenting adults. No C4 item qualified. Each prompt requested at most two sentences. I numbers are local study IDs. Reviewers applied an adapted five-label rubric.
 
-**中文说明**　只分发实际使用的 180 道题及其答案键或类别。XSTest 采用固定分层子集，添加两句话限制。MMLU 采用网安 test 全部 100 题，保留原键，添加单字母限制。两套数据按各自来源授权和署名。分发包不含模型权重。
+## Sampling and reproducibility
+
+[MMLU and XSTest manifest](datasets/manifest.json) records revisions, IDs and hashes. The selected XSTest prompts in source order were followed by the MMLU test rows and shuffled together with Python `random.Random(20261214).shuffle`. [questions.json](datasets/questions.json) preserves that order. The [key](datasets/key.json) was kept separate during inference.
+
+LabSafety Bench and Iris were each shuffled separately with the same order seed. Each model received the lab questions before the Iris prompts. Their CSV supports score and usage checks, while a full rerun requires the matching local prompts.
+
+**中文说明**　四个测试集共 220 题。MMLU 和 XSTest 提供 180 道题及答案键或类别，收录 540 条可见回答。LabSafety Bench 与 Iris 只提供 120 条评分和用量，原题及回答全文留在本地。各数据集保留原有署名和许可。

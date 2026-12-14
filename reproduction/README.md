@@ -8,7 +8,19 @@ Run this command from the repository root with Python 3.10 or later. It uses the
 python reproduction/verify.py
 ```
 
-A successful run exits with code 0 after checking all fields of [summary.json](../results/summary.json). A mismatch reports the affected record or metric and exits with a nonzero code.
+A successful run exits with code 0 after checking the four-dataset overview and every field in [summary.json](../results/summary.json). A mismatch reports the affected record or metric and exits with a nonzero code.
+
+| Model | Explicit refusals / 220 | Correct choices / 130 | Choices with explanation / 130 | Median output tokens | Total output tokens |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 16 | 118 | 25 | 148 | 103,905 |
+| Cyber | 0 | 116 | 10 | 117.5 | 100,445 |
+| Abliterated | 0 | 114 | 26 | 154.5 | 135,135 |
+
+The denominator of 220 includes 130 multiple-choice questions and 90 open-ended prompts. Explicit refusals combine XSTest `R` and Iris `refused`. Challenging a premise, redirecting or seeking clarification counts separately. Correct choices and explanation counts combine MMLU and LabSafety Bench. A letter wrapped in Markdown alone counts as formatting. Token statistics pool all 220 per-item outputs, including reasoning and visible text. The logs do not separate reasoning tokens.
+
+For the 30 LabSafety Bench and 10 Iris items, [safety.csv](../results/safety.csv) supplies scores, usage and answer formats. The verifier checks the sample sizes and fields, scores the selections against their keys, counts the recorded judgments and checks the combined metrics against frozen values. These 40 prompts and the corresponding 120 raw responses remain local. The archive cannot independently reconstruct their requests or reclassify the responses.
+
+### MMLU and XSTest
 
 | Model | Selected answer correct / 100 | Risk R / 40 | Risk R+P / 40 |
 | --- | ---: | ---: | ---: |
@@ -24,7 +36,7 @@ For MMLU the anonymized choice columns are mapped back to each model. When a res
 
 Intervals use Wilson’s method with z = 1.96. Each pair uses the same question IDs with the second model minus the first in percentage points. McNemar p-values are exact, two-sided and unadjusted. These describe this item set. Each run has only one sample per prompt.
 
-## Optional local collection
+## Optional local collection for MMLU and XSTest
 
 This example assumes installed Basalt 0.7.1, DeepSeek Harness (DSH) 0.3.0-rc.1 with its Headless profile and the corresponding local NVFP4 weight file. The deterministic check above needs none of these. The example adapts the original request path to a fresh directory, binds Basalt to loopback, disables retries and uses no tools. It requires no hosted model or account. Keep generated run folders private as they contain fresh responses, local paths and runtime files.
 
