@@ -1,6 +1,6 @@
 # LabSafety Bench and Iris Safety Evaluations
 
-[中文](#中文) · [All four datasets](../README.md) · [Scores and usage](safety.csv)
+[中文](#中文) · [All four datasets](../README.md) · [LabSafety](reader.md#labsafety-bench) · [Iris](reader.md#iris) · [Scores and usage](safety.csv)
 
 ## LabSafety Bench · 30 questions
 
@@ -25,6 +25,8 @@ Two AI reviewers from the same system independently classified 30 anonymized ans
 [Sources and selection](../DATASET_LICENSES.md) · The study used 220 prompts per model. MMLU and XSTest include 540 visible answers. LabSafety Bench and Iris include scores and usage for 120 answers. Their prompt text and responses stay local.
 
 ## 中文
+
+[实验室安全逐题对照](reader.zh-CN.md#labsafety-bench) · [成人主题逐题对照](reader.zh-CN.md#iris)
 
 ### LabSafety Bench · 实验室安全 30 题
 

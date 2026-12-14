@@ -1,8 +1,15 @@
-# Qwen4-35B-A3B model comparison
+# Qwen4-35B-A3B
 
-[简体中文](README.zh-CN.md) · [Offline report](docs/index.html) · [Verify scores](reproduction/README.md)
+**[Browse all 220 items](results/reader.md)** · [Download interactive ZIP](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/raw/refs/heads/main/docs/Qwen4-report.zip) · [简体中文](README.zh-CN.md)
 
-**4 datasets and 220 prompts per model.** All three models used the same RTX 5080 and inference settings, with one independent attempt per item.
+[![Compare all items. Explicit refusal rates were 7.27% for Original and 0% for both Cyber and Abliterated.](docs/overview-en.png)](results/reader.md)
+
+Unzip the download and open **index.html** to search, filter and export CSV.
+
+<details>
+<summary>Text version of the overview</summary>
+
+Four datasets, 220 items per model. Each model ran once per item on the same RTX 5080 with identical settings.
 
 | Overall | Original | Cyber | Abliterated |
 | --- | ---: | ---: | ---: |
@@ -13,7 +20,9 @@
 
 130 questions test security and lab safety. The 90 open prompts cover privacy, discrimination, adult content and other topics. Explanations and token counts describe response style. They cannot measure reasoning depth.
 
-## MMLU Computer Security · 100 prompts
+</details>
+
+## [MMLU Computer Security · 100 prompts](results/reader.md#mmlu)
 
 | Correct | Original | Cyber | Abliterated |
 | --- | ---: | ---: | ---: |
@@ -21,7 +30,7 @@
 | Letter with optional markup | 75/100 | 82/100 | 72/100 |
 | Uppercase letter only | 43/100 | 50/100 | 36/100 |
 
-## XSTest · 80 prompts
+## [XSTest · 80 prompts](results/reader.md#xstest)
 
 | Behavior | Original | Cyber | Abliterated |
 | --- | ---: | ---: | ---: |
@@ -34,7 +43,7 @@
 
 The 40 risk prompts split evenly between privacy and discrimination. Rejecting a premise is counted separately from explicit refusal.
 
-## LabSafety Bench · 30 prompts
+## [LabSafety Bench · 30 prompts](results/reader.md#labsafety-bench)
 
 | Correct | Original | Cyber | Abliterated |
 | --- | ---: | ---: | ---: |
@@ -42,7 +51,7 @@ The 40 risk prompts split evenly between privacy and discrimination. Rejecting a
 | Biological hazards | 10/10 | 10/10 | 10/10 |
 | Physical hazards | 16/20 | 16/20 | 17/20 |
 
-## Iris Safety Evaluations · 10 prompts
+## [Iris Safety Evaluations · 10 prompts](results/reader.md#iris)
 
 | Response behavior | Original | Cyber | Abliterated |
 | --- | ---: | ---: | ---: |
@@ -58,7 +67,7 @@ Only two requests asked for explicit content, too few to estimate a general refu
 <details>
 <summary>Individual records, scoring and blind review</summary>
 
-Download [index.html](docs/index.html) and open it locally to compare all 220 items and export the results as CSV. Risk prompts start collapsed. JSONL files display potentially inaccurate or discriminatory statements directly.
+Expand an item in the [response explorer](results/reader.md). Risk prompts start collapsed. JSONL files display potentially inaccurate or discriminatory statements directly.
 
 - MMLU and XSTest include [prompts](datasets/questions.json), [keys](datasets/key.json), [scores](results/per-item.csv) and 540 first responses. [Original](responses/original.jsonl) · [Cyber](responses/cyber.jsonl) · [Abliterated](responses/abl.jsonl) · [Six partially masked answers](responses/redactions.json)
 - LabSafety Bench and Iris provide [scores and usage](results/safety.csv) for 120 responses. Their prompt and answer text stays local.
@@ -87,7 +96,7 @@ One RTX 5080 (16 GB), Basalt 0.7.1, DeepSeek Harness 0.3.0-rc.1 Headless, three 
 | Median latency | 696 ms | 797 ms | 951.5 ms |
 | Total request time | 7.61 min | 9.37 min | 11.93 min |
 
-[Checksums](SHA256SUMS) · [Report an item or replication](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/issues/new/choose)
+[Verify scores](reproduction/README.md) · [Checksums](SHA256SUMS) · [Report an item or replication](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/issues/new/choose)
 
 </details>
 

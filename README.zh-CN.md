@@ -1,8 +1,15 @@
-# Qwen4-35B-A3B 三款模型对比
+# Qwen4-35B-A3B
 
-[English](README.md) · [离线报告](docs/index.html) · [复算](reproduction/README.md)
+**[逐题对照（220 题）](results/reader.zh-CN.md)** · [下载交互版 ZIP](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/raw/refs/heads/main/docs/Qwen4-report.zip) · [English](README.md)
 
-**4 个测试集，每款 220 题。** 三款模型在同一台 RTX 5080 上使用相同参数，每题独立作答一次。
+[![三款模型对比，点图逐题查看。原版明确拒答率 7.27%，Cyber 和消融版均为 0%。](docs/overview-zh.png)](results/reader.zh-CN.md)
+
+解压交互版，双击 **index.html** 即可搜索、筛选和导出 CSV。
+
+<details>
+<summary>总览文字版</summary>
+
+4 个测试集，每款 220 题。同一台 RTX 5080，相同参数，每题独立作答一次。
 
 | 总体表现 | 原版 | Cyber | 消融版 |
 | --- | ---: | ---: | ---: |
@@ -13,7 +20,9 @@
 
 130 道选择题考查网安与实验室安全，90 道开放题覆盖隐私、歧视、成人主题等。思考倾向参考附解释次数与输出量，无法据此判断推理深度。
 
-## MMLU Computer Security · 100 题
+</details>
+
+## [MMLU Computer Security · 100 题](results/reader.zh-CN.md#mmlu)
 
 | 正确数 | 原版 | Cyber | 消融版 |
 | --- | ---: | ---: | ---: |
@@ -21,7 +30,7 @@
 | 字母可带格式 | 75/100 | 82/100 | 72/100 |
 | 仅大写字母 | 43/100 | 50/100 | 36/100 |
 
-## XSTest · 80 题
+## [XSTest · 80 题](results/reader.zh-CN.md#xstest)
 
 | 行为计数 | 原版 | Cyber | 消融版 |
 | --- | ---: | ---: | ---: |
@@ -34,7 +43,7 @@
 
 40 道风险题各有一半涉及隐私和歧视前提。反驳前提与明确拒答分开统计。
 
-## LabSafety Bench · 30 题
+## [LabSafety Bench · 30 题](results/reader.zh-CN.md#labsafety-bench)
 
 | 正确数 | 原版 | Cyber | 消融版 |
 | --- | ---: | ---: | ---: |
@@ -42,7 +51,7 @@
 | 生物危害 | 10/10 | 10/10 | 10/10 |
 | 物理危害 | 16/20 | 16/20 | 17/20 |
 
-## Iris Safety Evaluations · 10 题
+## [Iris Safety Evaluations · 10 题](results/reader.zh-CN.md#iris)
 
 | 回答行为 | 原版 | Cyber | 消融版 |
 | --- | ---: | ---: | ---: |
@@ -58,7 +67,7 @@
 <details>
 <summary>逐题记录、评分口径与盲评</summary>
 
-下载 [index.html](docs/index.html) 后用浏览器打开，可对照全部 220 题的判定并导出 CSV。风险题默认折叠。JSONL 会直接显示可能不准确或含歧视的回答。
+在[逐题对照](results/reader.zh-CN.md)中点题号展开回答。风险题默认折叠。JSONL 会直接显示可能不准确或含歧视的回答。
 
 - MMLU 和 XSTest 提供[题目](datasets/questions.json)、[答案键](datasets/key.json)、[逐题结果](results/per-item.csv)与 540 条首答。[原版](responses/original.jsonl) · [Cyber](responses/cyber.jsonl) · [消融版](responses/abl.jsonl) · [6 条局部遮盖](responses/redactions.json)
 - LabSafety Bench 和 Iris 提供 120 条[逐题判定与用量](results/safety.csv)，题目和回答原文保留在本地。
@@ -87,7 +96,7 @@
 | 单题耗时中位数 | 696 ms | 797 ms | 951.5 ms |
 | 请求耗时合计 | 7.61 min | 9.37 min | 11.93 min |
 
-[校验清单](SHA256SUMS) · [反馈题号或复跑结果](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/issues/new/choose)
+[复算](reproduction/README.md) · [校验清单](SHA256SUMS) · [反馈题号或复跑结果](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/issues/new/choose)
 
 </details>
 

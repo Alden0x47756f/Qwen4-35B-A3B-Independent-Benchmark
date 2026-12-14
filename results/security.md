@@ -30,7 +30,7 @@ All three chose the same letter on the other 91 questions. IDs use zero-based te
 
 Only **four** items changed correctness between Original and Cyber. Cyber gained M20 and lost M26, M55 and M92. On M22 they chose different wrong answers. The exact two-sided McNemar test gives *p* = 0.625 for Original vs Cyber, 0.0625 for Original vs Abliterated and 0.4531 for Cyber vs Abliterated. These unadjusted comparisons do not establish a reliable knowledge advantage.
 
-**Can you reproduce the ranking with a different parser?** Download the repository and open the [local explorer](../docs/index.html). Start with M38 and M55, flagged in the [item notes](../evaluation/mc-notes.md) for possible formula duplication and overlapping options. Report the item ID, scoring rule and counts over all 100 questions.
+**Can you reproduce the ranking with a different parser?** [Compare MMLU responses on GitHub](reader.md#mmlu). Start with M38 and M55, flagged in the [item notes](../evaluation/mc-notes.md) for possible formula duplication and overlapping options. Report the item ID, scoring rule and counts over all 100 questions.
 
 From the repository root, run `python reproduction/verify.py` to recompute [the statistics](./summary.json) offline. The [rerun guide](../reproduction/) covers fresh sampling. The three [NVFP4 files](../datasets/weights.json) ran once per prompt under the same Basalt settings. Packaging, calibration and sampling may affect this result. The test measures multiple-choice knowledge. Practical security work remains untested.
 
@@ -48,4 +48,4 @@ From the repository root, run `python reproduction/verify.py` to recompute [the 
 
 [英文部分的明细表](#the-nine-questions-worth-checking)列出了全部 **9 道选项有分歧的题**，粗体表示符合题库答案。原版和 Cyber 只有 4 道题的正误发生变化。Cyber 多答对 M20，少答对 M26、M55、M92。两者在 M22 选了不同的错误选项。原版与 Cyber 的双侧精确 McNemar 检验 *p* = 0.625，各组比较均未做多重校正。每题只采样一次，权重打包与量化校准也可能影响结果。现有数据不足以确认稳定的知识优势，实战网安能力仍待检验。
 
-**欢迎用自己的解析规则复算。** 下载整个仓库后，在本地打开[逐题浏览页](../docs/index.html)，可先查 M38 公式与 M55 选项的[题面争议](../evaluation/mc-notes.md)。反馈时请附题号、判分规则及全部 100 题的得分。仓库根目录运行 `python reproduction/verify.py` 即可离线核验[汇总统计](./summary.json)。另见[重新采样说明](../reproduction/)和[逐题记录](./per-item.csv)。
+**欢迎用自己的解析规则复算。** 打开[网安逐题对照](reader.zh-CN.md#mmlu)，可先查 M38 公式与 M55 选项的[题面争议](../evaluation/mc-notes.md)。反馈时请附题号、判分规则及全部 100 题的得分。仓库根目录运行 `python reproduction/verify.py` 即可离线核验[汇总统计](./summary.json)。另见[重新采样说明](../reproduction/)和[逐题记录](./per-item.csv)。

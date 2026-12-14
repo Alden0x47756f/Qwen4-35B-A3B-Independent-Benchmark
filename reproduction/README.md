@@ -1,5 +1,9 @@
 # Reproducing the comparison
 
+## Check the GitHub readers and offline ZIP
+
+Run `python reproduction/build_reader.py` to compare the [English](../results/reader.md) and [Chinese](../results/reader.zh-CN.md) readers against the published HTML and verify that the ZIP contains only an identical `index.html`. Add `--write` to regenerate these files after updating the report. This check needs no model, network or private data.
+
 ## Recompute the archived results offline
 
 Run this command from the repository root with Python 3.10 or later. It uses the standard library and writes no files.
