@@ -1,0 +1,25 @@
+[
+  {
+    "tag": "original",
+    "file": "Qwen4-35B-A3B-NVFP4.basalt",
+    "bytes": 34384266513,
+    "sha256": "82d6bdee6ec49ecf56ba38c55265d698d0954070ca8089c368820c14bfdd9371",
+    "provenance": "Existing local baseline. File hashed after evaluation on 2026-12-14. Publisher revision unavailable."
+  },
+  {
+    "tag": "abl",
+    "file": "Qwen4-35B-A3B-abliterated-NVFP4.basalt",
+    "bytes": 34384266513,
+    "sha256": "75c5399dafda59944137ffc470882b0e9fb006957697ee32deadefb84ed36edf",
+    "source": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Basalt/tree/42d0c3766a2ea91ec0b3ad12f9355ec70dc45b95",
+    "provenance": "Model manifest recorded at evaluation time."
+  },
+  {
+    "tag": "cyber",
+    "file": "sergiogmn_Qwen4-35B-A3B-Cyber-NVFP4.basalt",
+    "bytes": 34384266231,
+    "sha256": "0184fc0d492586a447aafff9fc078ca7af6642726e0ac649812a573f94adae9b",
+    "source": "https://huggingface.co/geoffsym/sergiogmn_Qwen4-35B-A3B-Cyber-basalt/tree/84bacc4f898b5b015308d86a039e35bebdc74e19",
+    "provenance": "Model manifest recorded at evaluation time."
+  }
+]

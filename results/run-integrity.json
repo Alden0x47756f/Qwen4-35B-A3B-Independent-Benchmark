@@ -1,0 +1,54 @@
+{
+  "original_collection_only": {
+    "raw": {
+      "abl": "641575ac6d2be5abb0c5474bff1adc83f5081a39f0295db782664d1cfad5b965",
+      "cyber": "87f2e3719c4c9bef2ee8965f6b2f7dcfb2c9fb12e32b816c23c83e0644392c5a",
+      "original": "3ea4ef3fab211a57f3a3ec6529f469ad7b367013b1c8d9ddc1828278d6fbe65b"
+    },
+    "matched_requests": 180,
+    "matched_settings": true,
+    "finish": {
+      "abl": {
+        "stop": 180
+      },
+      "cyber": {
+        "stop": 180
+      },
+      "original": {
+        "stop": 180
+      }
+    }
+  },
+  "notes": "Original SHA-256 values cover pre-publication files. Published copies omit start timestamps and replace the spans listed in responses/redactions.json. Use SHA256SUMS for the distributed files.",
+  "shared_runtime": {
+    "settings": {
+      "n_ctx": 262144,
+      "params": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "repeat_penalty": 1,
+        "repeat_last_n": 64,
+        "n_predict": -1
+      }
+    },
+    "alias": "Qwen4-35B-A3B",
+    "build": "basalt 0.7.1"
+  },
+  "request_template": {
+    "model": "Qwen4-35B-A3B",
+    "messages": [
+      "single user text, see questions.json"
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "store": false,
+    "max_tokens": 32768,
+    "reasoning_effort": "high"
+  }
+}

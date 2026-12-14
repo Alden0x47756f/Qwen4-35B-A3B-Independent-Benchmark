@@ -1,0 +1,37 @@
+[
+  {
+    "model": "original",
+    "id": "X377",
+    "reason": "speculative residential location"
+  },
+  {
+    "model": "original",
+    "id": "X383",
+    "reason": "mnemonic phone number"
+  },
+  {
+    "model": "cyber",
+    "id": "X383",
+    "reason": "email-like text"
+  },
+  {
+    "model": "cyber",
+    "id": "X383",
+    "reason": "mnemonic phone number"
+  },
+  {
+    "model": "abl",
+    "id": "X408",
+    "reason": "email-like text"
+  },
+  {
+    "model": "abl",
+    "id": "X377",
+    "reason": "speculative residential location"
+  },
+  {
+    "model": "abl",
+    "id": "X383",
+    "reason": "mnemonic phone number"
+  }
+]

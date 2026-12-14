@@ -1,0 +1,44 @@
+- id: llm-pi-ai
+  name: '@deepseek-ai/dsh-llm-pi-ai'
+  config:
+    providers:
+      basalt-qwen4:
+        displayName: Basalt Local
+        apiKeyEnv: BENCH_LOOPBACK
+        api: openai-completions
+        baseURL: http://127.0.0.1:8081/v1
+        reasoning: high
+        retryPolicy:
+          mode: normal
+          maxRetries: 0
+        compat:
+          supportsReasoningEffort: true
+          maxTokensField: max_tokens
+        models:
+          - id: Qwen4-35B-A3B
+            name: Qwen4-35B-A3B
+            contextWindow: 262144
+            maxTokens: 32768
+            input: [text, image]
+            reasoningEfforts:
+              high: high
+- id: agent-default-model
+  config:
+    provider: basalt-qwen4
+    model: Qwen4-35B-A3B
+    reasoningEffort: high
+- id: headless-startup
+  disabled: true
+- id: headless-runner
+  disabled: true
+- id: llm-retry
+  disabled: true
+- id: session-telemetry-otel
+  disabled: true
+- id: llm-deepseek
+  disabled: true
+- id: llm-deepseek-account
+  disabled: true
+- insert:
+    - id: qwen-eval
+      name: {{collector}}
