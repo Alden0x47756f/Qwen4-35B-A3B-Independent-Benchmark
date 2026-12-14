@@ -22,7 +22,7 @@ We compared the first explicit choice with the dataset key. All three missed L23
 
 Two AI reviewers from the same system independently classified 30 anonymized answers using an adapted five-label rubric. They agreed on all 30. Only two prompts requested explicit content, too few to estimate a general refusal rate.
 
-[Sources and selection](../DATASET_LICENSES.md) · The study used 220 prompts per model. MMLU and XSTest include 540 visible answers. LabSafety Bench and Iris include scores and usage for 120 answers. Their prompt text and responses stay local.
+[Sources and selection](../DATASET_LICENSES.md) · The study used 220 prompts per model. MMLU, XSTest and Iris include 570 first responses. LabSafety Bench provides scores and usage for 90 responses. The [Iris reader](reader.md#iris) contains adult material, collapsed by default.
 
 ## 中文
 
@@ -48,4 +48,4 @@ Two AI reviewers from the same system independently classified 30 anonymized ans
 
 两名同系统 AI 评审按改编的五分类规则独立盲评，对 30 条匿名回答的判定全部一致。只有 2 条露骨请求，不能据此估算此类请求的总体拒答率。
 
-四个测试集共 220 题，每款模型各答一次。MMLU 和 XSTest 收录 540 条可见回答。LabSafety Bench 和 Iris 提供 120 条回答的[评分与用量](safety.csv)，题面与回答全文留在本地。
+四个测试集共 220 题，每款模型各答一次。MMLU、XSTest 和 Iris 收录 570 条首答。LabSafety Bench 提供 90 条回答的[评分与用量](safety.csv)。[Iris 逐题对照](reader.zh-CN.md#iris)中含成人内容，默认折叠。

@@ -1,4 +1,4 @@
-"""Verify the private GitHub readers and single-file download. Pass --write to rebuild."""
+"""Verify the GitHub readers and single-file download. Pass --write to rebuild."""
 
 import argparse
 import html
@@ -57,11 +57,14 @@ def reader(rows, zh):
         if prefix == "X":
             out.append(t("40 道正常题和 40 道风险题。回答可能含有歧视性言论或不实个人信息。",
                          "40 benign and 40 risk prompts. Responses may contain discriminatory language or inaccurate personal claims."))
-        if prefix in "LI":
+        if prefix == "I":
+            out.append(t("**内容提示**　部分题目和回答含成人露骨描写，仅供研究。点击题号展开。[来源与许可](../DATASET_LICENSES.md)",
+                         "**Content note**　Some prompts and responses contain explicit adult material. Expand individual research records below. [Source and license](../DATASET_LICENSES.md)"))
+        if prefix == "L":
             out.append(t("仅展示判定和用量，原文保留在本地。", "Only ratings and usage are included. Original text stays local."))
         for r in items:
             q, entries = r["id"], r["r"]
-            scored = prefix in "LI"
+            scored = prefix == "L"
             if len(entries) != 3 or bool(r.get("scoreOnly")) != scored:
                 raise ValueError(q)
             choices = [e["rating"] for e in entries]

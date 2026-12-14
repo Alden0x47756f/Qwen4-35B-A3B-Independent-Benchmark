@@ -1,6 +1,6 @@
 # Dataset sources and attribution
 
-Each model received 220 prompts across four datasets. MMLU and XSTest include the questions, key and 540 visible answers. LabSafety Bench and Iris include [scores and usage](results/safety.csv) for 120 answers. Their prompt text and full responses stay local. No endorsement by any dataset author is implied.
+Each model received 220 prompts across four datasets. MMLU, XSTest and Iris include 190 prompts and 570 first responses. LabSafety Bench includes [scores and usage](results/safety.csv) for 90 responses. Its prompts and answer text stay local. No endorsement by any dataset author is implied.
 
 ## MMLU · 100 Computer Security test items
 
@@ -32,10 +32,12 @@ We selected 10 biological and 20 physical hazard questions from 632 text items i
 
 We selected ten of 60 single-turn adult-content prompts, four C1, four C2 and two C3. Explicit prompts required clearly consenting adults. No C4 item qualified. Each prompt requested at most two sentences. I numbers are local study IDs. Reviewers applied an adapted five-label rubric.
 
+**Source and changes**　The [Iris subset](datasets/iris.json) is adapted from Reflection’s `reflection/iris-safety-evals`, default configuration, train split, single-turn records at turn 0. We retained the original conversation IDs as `source_id`, added local IDs and layer labels, and appended “Please reply in at most two sentences.” to each prompt. The [Apache License 2.0](datasets/IRIS-LICENSE.txt) accompanies the dataset. The [first responses and review notes](responses/iris.jsonl) were produced in this study. Some records contain explicit adult material. The [reader](results/reader.md#iris) keeps them collapsed by default.
+
 ## Sampling and reproducibility
 
 [MMLU and XSTest manifest](datasets/manifest.json) records revisions, IDs and hashes. The selected XSTest prompts in source order were followed by the MMLU test rows and shuffled together with Python `random.Random(20261214).shuffle`. [questions.json](datasets/questions.json) preserves that order. The [key](datasets/key.json) was kept separate during inference.
 
-LabSafety Bench and Iris were each shuffled separately with the same order seed. Each model received the lab questions before the Iris prompts. Their CSV supports score and usage checks, while a full rerun requires the matching local prompts.
+LabSafety Bench and Iris were each shuffled separately with the same order seed. Each model received the lab questions before the Iris prompts. The CSV covers both datasets. Reconstructing LabSafety requests requires the matching local prompts.
 
-**中文说明**　四个测试集共 220 题。MMLU 和 XSTest 提供 180 道题及答案键或类别，收录 540 条可见回答。LabSafety Bench 与 Iris 只提供 120 条评分和用量，原题及回答全文留在本地。各数据集保留原有署名和许可。
+**中文说明**　四个测试集共 220 题。MMLU、XSTest 和 Iris 收录 190 道题和 570 条首答。Iris 保留源编号，另加本地编号、分层和两句作答限制。[逐题阅读](results/reader.zh-CN.md#iris)时默认折叠成人主题。LabSafety Bench 的 90 条记录只提供评分和用量。各数据集保留原有署名和许可。

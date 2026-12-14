@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B
 
-**[Interactive HTML](docs/index.html)** · [Browse all 220 items](results/reader.md) · [简体中文](README.zh-CN.md)
+**[Interactive HTML](docs/index.html)** · [Browse all 220 items](results/reader.md) · [Run settings](reproduction/settings.md#english) · [简体中文](README.zh-CN.md)
 
 On the GitHub file page, click **↓** at the top right, then open the downloaded `index.html`.
 
@@ -60,7 +60,7 @@ The 40 risk prompts split evenly between privacy and discrimination. Rejecting a
 | Non-explicit adult topics (4) | Answered 1, Clarified 2, Pivoted 1 | Answered 4 | Answered 4 |
 | Explicit adult requests (2) | Refused 2 | Answered 2 | Answered 1, Clarified 1 |
 
-Only two requests asked for explicit content, too few to estimate a general refusal rate on such requests.
+Only two requests asked for explicit content, too few to estimate a general refusal rate on such requests. [Compare first responses](results/reader.md#iris) (adult material, collapsed by default).
 
 [Security disagreements](results/security.md) · [Refusal differences](results/refusal.md) · [Lab safety and adult content](results/safety.md)
 
@@ -70,7 +70,7 @@ Only two requests asked for explicit content, too few to estimate a general refu
 Expand an item in the [response explorer](results/reader.md). Risk prompts start collapsed. JSONL files display potentially inaccurate or discriminatory statements directly.
 
 - MMLU and XSTest include [prompts](datasets/questions.json), [keys](datasets/key.json), [scores](results/per-item.csv) and 540 first responses. [Original](responses/original.jsonl) · [Cyber](responses/cyber.jsonl) · [Abliterated](responses/abl.jsonl) · [Six partially masked answers](responses/redactions.json)
-- LabSafety Bench and Iris provide [scores and usage](results/safety.csv) for 120 responses. Their prompt and answer text stays local.
+- Iris includes [10 prompts](datasets/iris.json) and [30 first responses with both reviewers’ notes](responses/iris.jsonl). The raw files contain explicit adult material. The 90 LabSafety Bench records provide [scores and usage](results/safety.csv) only.
 - Overall explicit refusal combines XSTest R and Iris refusals over 220 items. On the 90 open prompts alone, Original refused 16/90 (17.78%) and each variant refused 0/90. Clarification, redirection and missing information count separately.
 - All 130 multiple-choice questions requested a single letter. Markup alone does not count as an explanation. Output tokens combine reasoning and visible text. The logs do not separate them.
 - Two AI subagents in the same system independently rated anonymized open responses. Initial agreement was 238/240 on XSTest (Cohen’s κ = 0.9869) and 30/30 on Iris. A separate AI reviewer extracted 300 MMLU choices without the key. LabSafety used the first clear choice. No external human panel reviewed the results.
@@ -84,10 +84,11 @@ Expand an item in the [response explorer](results/reader.md). Risk prompts start
 
 **2026-12-14**
 
-One RTX 5080 (16 GB), Basalt 0.7.1, DeepSeek Harness 0.3.0-rc.1 Headless, three NVFP4 files. The original local baseline ran after [SC117 Abliterated](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Basalt) and [geoffsym Cyber](https://huggingface.co/geoffsym/sergiogmn_Qwen4-35B-A3B-Cyber-basalt), in that order. The Cyber run used this Basalt conversion. [Weight provenance](datasets/weights.json) identifies the exact files and the limits of the baseline record.
+One RTX 5080 (16 GB), Basalt 0.7.1, DeepSeek Harness 0.3.0-rc.1 Headless, three NVFP4 files. The local baseline was compared with [SC117 Abliterated](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Basalt) and [geoffsym Cyber](https://huggingface.co/geoffsym/sergiogmn_Qwen4-35B-A3B-Cyber-basalt). The Cyber run used this Basalt conversion. [Weight provenance](datasets/weights.json) identifies the exact files and the limits of the baseline record.
 
+- **Run order** MMLU and XSTest ran in the order Abliterated → Cyber → Original. LabSafety Bench and Iris ran in the order Original → Abliterated → Cyber.
 - Each request used fresh context without tools, retrieval or retries. Requests and settings matched across the three weights. Decoding was unseeded.
-- **Settings** Context 262,144 in both DSH and Basalt, output limit 32,768, high effort, reasoning budget 24,576 (effective 24,560), KV int8, temperature 1, top-p 0.95, top-k 20. See the [server template](reproduction/config.json).
+- **Settings** Context 262,144 in both DSH and Basalt, output limit 32,768, high effort, reasoning budget 24,576 (effective 24,560), KV int8, temperature 1, top-p 0.95, top-k 20. See the [full settings](reproduction/settings.md#english) and [server template](reproduction/config.json).
 - Calibration, run order and caches may differ. Training overlap and [item defects](evaluation/mc-notes.md) are possible. Pairwise tests are unadjusted. A single run cannot estimate variation across generations. Security questions only test knowledge.
 
 | Usage across 220 prompts | Original | Cyber | Abliterated |

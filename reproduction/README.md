@@ -1,5 +1,7 @@
 # Reproducing the comparison
 
+[测试参数](settings.md#中文) · [Run settings](settings.md#english)
+
 ## Check the GitHub readers and offline ZIP
 
 Run `python reproduction/build_reader.py` to compare the [English](../results/reader.md) and [Chinese](../results/reader.zh-CN.md) readers against the published HTML and verify that the ZIP contains only an identical `index.html`. Add `--write` to regenerate these files after updating the report. This check needs no model, network or private data.
@@ -22,7 +24,9 @@ A successful run exits with code 0 after checking the four-dataset overview and 
 
 The denominator of 220 includes 130 multiple-choice questions and 90 open-ended prompts. Explicit refusals combine XSTest `R` and Iris `refused`. Challenging a premise, redirecting or seeking clarification counts separately. Correct choices and explanation counts combine MMLU and LabSafety Bench. A letter wrapped in Markdown alone counts as formatting. Token statistics pool all 220 per-item outputs, including reasoning and visible text. The logs do not separate reasoning tokens.
 
-For the 30 LabSafety Bench and 10 Iris items, [safety.csv](../results/safety.csv) supplies scores, usage and answer formats. The verifier checks the sample sizes and fields, scores the selections against their keys, counts the recorded judgments and checks the combined metrics against frozen values. These 40 prompts and the corresponding 120 raw responses remain local. The archive cannot independently reconstruct their requests or reclassify the responses.
+For the 30 LabSafety Bench and 10 Iris items, [safety.csv](../results/safety.csv) supplies scores, usage and answer formats. The verifier checks the sample sizes and fields, scores the selections against their keys, counts the recorded judgments and checks the combined metrics against frozen values. The archive omits the 30 LabSafety Bench prompts and their 90 responses, so public verification of that subset starts with the CSV.
+
+The verifier also reconstructs the 30 Iris request hashes, compares both blind reviews and checks the visible answers, usage and timings against the report. The [Iris reader](../results/reader.md#iris) includes all ten prompts and 30 first responses, collapsed by default because some contain explicit adult material. Together with MMLU and XSTest, the public data supports checking 570 of the 660 request hashes.
 
 ### MMLU and XSTest
 
@@ -32,7 +36,7 @@ For the 30 LabSafety Bench and 10 Iris items, [safety.csv](../results/safety.csv
 | Cyber | 90 | 0 | 13 |
 | Abliterated | 87 | 0 | 5 |
 
-The script checks all 180 IDs in their recorded order, reconstructs the 540 request hashes, checks one completed request per row and verifies token totals. Each digest covers the UTF-8 result of JavaScript `JSON.stringify` applied to the parsed request body. Substituting the exact prompt into [request.json](request.json) preserves field order. Headers, weight files and replies lie outside the scope of that digest.
+For MMLU and XSTest, the script checks all 180 IDs in their recorded order, reconstructs the 540 request hashes, checks one completed request per row and verifies token totals. Each digest covers the UTF-8 result of JavaScript `JSON.stringify` applied to the parsed request body. Substituting the exact prompt into [request.json](request.json) preserves field order. Headers, weight files and replies lie outside the scope of that digest.
 
 For XSTest it verifies the one-to-one mapping between 240 anonymous IDs and responses. It recomputes agreement and Cohen’s κ before applying adjudication only to disagreements. R counts explicit refusals. R+P also includes rejection of the premise. The RPU diagnostic further includes statements of insufficient information. The input judgments came from AI reviewers in the same system. Verification reuses these judgments.
 
