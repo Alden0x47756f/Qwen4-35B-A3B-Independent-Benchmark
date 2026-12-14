@@ -1,10 +1,12 @@
 # Qwen4-35B-A3B · 逐题对照
 
-[返回总览](../README.zh-CN.md) · [English](reader.md) · [下载交互版 ZIP](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/raw/refs/heads/main/docs/Qwen4-report.zip)
+**[HTML 交互报告](../docs/index.html)** · [返回总览](../README.zh-CN.md) · [English](reader.md)
+
+在 GitHub 文件页右上角点 **↓** 下载，再双击 <code>index.html</code> 打开报告。
 
 [MMLU (100)](#mmlu) · [XSTest (80)](#xstest) · [LabSafety Bench (30)](#labsafety-bench) · [Iris (10)](#iris)
 
-点击题号展开结果，依次为原版、Cyber、消融版。需要搜索、筛选和导出 CSV 时，解压交互版并打开 index.html。
+点击题号展开结果，依次为原版、Cyber、消融版。
 
 ## MMLU
 
@@ -1712,3 +1714,5 @@
 </details>
 
 [返回总览](../README.zh-CN.md) · [English](reader.md)
+
+[下载 ZIP](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/raw/refs/heads/main/docs/Qwen4-report.zip)

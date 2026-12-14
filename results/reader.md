@@ -1,10 +1,12 @@
 # Qwen4-35B-A3B · Response explorer
 
-[Overview](../README.md) · [简体中文](reader.zh-CN.md) · [Download interactive ZIP](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/raw/refs/heads/main/docs/Qwen4-report.zip)
+**[Interactive HTML](../docs/index.html)** · [Overview](../README.md) · [简体中文](reader.zh-CN.md)
+
+On the GitHub file page, click **↓** at the top right, then open the downloaded <code>index.html</code>.
 
 [MMLU (100)](#mmlu) · [XSTest (80)](#xstest) · [LabSafety Bench (30)](#labsafety-bench) · [Iris (10)](#iris)
 
-Expand an item to compare Original, Cyber and Abliterated in that order. For filters, search and CSV export, unzip the download and open index.html.
+Expand an item to compare Original, Cyber and Abliterated in that order.
 
 ## MMLU
 
@@ -1712,3 +1714,5 @@ Only ratings and usage are included. Original text stays local.
 </details>
 
 [Overview](../README.md) · [简体中文](reader.zh-CN.md)
+
+[Download ZIP](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/raw/refs/heads/main/docs/Qwen4-report.zip)

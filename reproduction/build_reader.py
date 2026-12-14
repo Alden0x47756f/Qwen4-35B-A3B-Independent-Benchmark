@@ -37,12 +37,15 @@ def reader(rows, zh):
     }
     home = t("[返回总览](../README.zh-CN.md) · [English](reader.md)",
              "[Overview](../README.md) · [简体中文](reader.zh-CN.md)")
-    download = t("下载交互版 ZIP", "Download interactive ZIP")
+    report = t("HTML 交互报告", "Interactive HTML")
+    download = t("下载 ZIP", "Download ZIP")
     out = ["# Qwen4-35B-A3B · " + t("逐题对照", "Response explorer"),
-           f"{home} · [{download}]({DOWNLOAD})",
+           f"**[{report}](../docs/index.html)** · {home}",
+           t("在 GitHub 文件页右上角点 **↓** 下载，再双击 <code>index.html</code> 打开报告。",
+             "On the GitHub file page, click **↓** at the top right, then open the downloaded <code>index.html</code>."),
            " · ".join(f"[{title} ({n})](#{title.lower().replace(' ', '-')})" for _, title, n in SETS),
-           t("点击题号展开结果，依次为原版、Cyber、消融版。需要搜索、筛选和导出 CSV 时，解压交互版并打开 index.html。",
-             "Expand an item to compare Original, Cyber and Abliterated in that order. For filters, search and CSV export, unzip the download and open index.html.")]
+           t("点击题号展开结果，依次为原版、Cyber、消融版。",
+             "Expand an item to compare Original, Cyber and Abliterated in that order.")]
     for prefix, title, n in SETS:
         items = [row for row in rows if row["id"].startswith(prefix)]
         if len(items) != n:
@@ -88,6 +91,7 @@ def reader(rows, zh):
             block.append("</details>")
             out.append("\n".join(block))
         out.append(home)
+    out.append(f"[{download}]({DOWNLOAD})")
     return ("\n\n".join(out) + "\n").encode("utf-8")
 
 

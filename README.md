@@ -1,10 +1,10 @@
 # Qwen4-35B-A3B
 
-**[Browse all 220 items](results/reader.md)** · [Download interactive ZIP](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/raw/refs/heads/main/docs/Qwen4-report.zip) · [简体中文](README.zh-CN.md)
+**[Interactive HTML](docs/index.html)** · [Browse all 220 items](results/reader.md) · [简体中文](README.zh-CN.md)
+
+On the GitHub file page, click **↓** at the top right, then open the downloaded `index.html`.
 
 [![Compare all items. Explicit refusal rates were 7.27% for Original and 0% for both Cyber and Abliterated.](docs/overview-en.png)](results/reader.md)
-
-Unzip the download and open **index.html** to search, filter and export CSV.
 
 <details>
 <summary>Text version of the overview</summary>
@@ -107,3 +107,5 @@ One RTX 5080 (16 GB), Basalt 0.7.1, DeepSeek Harness 0.3.0-rc.1 Headless, three 
 **Cyber** · Led on strict single-letter security scoring and added the fewest explanations. The results show no reliable security knowledge advantage.
 
 **Abliterated** · One more lab question correct and the fewest correct security choices. Neither variant explicitly refused. Abliterated challenged discriminatory premises eight fewer times than Cyber.
+
+[Download ZIP](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/raw/refs/heads/main/docs/Qwen4-report.zip)

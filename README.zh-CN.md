@@ -1,10 +1,10 @@
 # Qwen4-35B-A3B
 
-**[逐题对照（220 题）](results/reader.zh-CN.md)** · [下载交互版 ZIP](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/raw/refs/heads/main/docs/Qwen4-report.zip) · [English](README.md)
+**[HTML 交互报告](docs/index.html)** · [逐题对照（220 题）](results/reader.zh-CN.md) · [English](README.md)
+
+在 GitHub 文件页右上角点 **↓** 下载，再双击 `index.html` 打开报告。
 
 [![三款模型对比，点图逐题查看。原版明确拒答率 7.27%，Cyber 和消融版均为 0%。](docs/overview-zh.png)](results/reader.zh-CN.md)
-
-解压交互版，双击 **index.html** 即可搜索、筛选和导出 CSV。
 
 <details>
 <summary>总览文字版</summary>
@@ -107,3 +107,5 @@
 **Cyber**　网安题严格要求只答一个正确字母时得分最高，附加解释也最少。按最终选项计分时，未见网安知识优势。
 
 **消融版**　实验室安全比另两款多答对 1 题，网安得分最低。和 Cyber 一样没有明确拒答，但少了 8 次对歧视前提的反驳。
+
+[下载 ZIP](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/raw/refs/heads/main/docs/Qwen4-report.zip)
