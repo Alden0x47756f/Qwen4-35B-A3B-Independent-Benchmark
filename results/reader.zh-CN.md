@@ -1,8 +1,6 @@
 # Qwen4-35B-A3B · 逐题对照
 
-**[HTML 交互报告](../docs/index.html)** · [返回总览](../README.zh-CN.md) · [English](reader.md)
-
-在 GitHub 文件页右上角点 **↓** 下载，再双击 <code>index.html</code> 打开报告。
+**[在线逐题对照](https://alden0x47756f.github.io/Qwen4-35B-A3B-Independent-Benchmark/#lang=zh&view=browse)** · [返回总览](../README.zh-CN.md) · [English](reader.md)
 
 [MMLU (100)](#mmlu) · [XSTest (80)](#xstest) · [LabSafety Bench (30)](#labsafety-bench) · [Iris (10)](#iris)
 

@@ -1,8 +1,6 @@
 # Qwen4-35B-A3B · Response explorer
 
-**[Interactive HTML](../docs/index.html)** · [Overview](../README.md) · [简体中文](reader.zh-CN.md)
-
-On the GitHub file page, click **↓** at the top right, then open the downloaded <code>index.html</code>.
+**[Interactive explorer](https://alden0x47756f.github.io/Qwen4-35B-A3B-Independent-Benchmark/#lang=en&view=browse)** · [Overview](../README.md) · [简体中文](reader.zh-CN.md)
 
 [MMLU (100)](#mmlu) · [XSTest (80)](#xstest) · [LabSafety Bench (30)](#labsafety-bench) · [Iris (10)](#iris)
 

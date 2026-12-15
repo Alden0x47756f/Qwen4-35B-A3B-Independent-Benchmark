@@ -1,8 +1,6 @@
 # Qwen4-35B-A3B
 
-**[Interactive HTML](docs/index.html)** · [Browse all 220 items](results/reader.md) · [Run settings](reproduction/settings.md#english) · [简体中文](README.zh-CN.md)
-
-On the GitHub file page, click **↓** at the top right, then open the downloaded `index.html`.
+**[Interactive report](https://alden0x47756f.github.io/Qwen4-35B-A3B-Independent-Benchmark/#lang=en&view=overview)** · [Browse all 220 items](results/reader.md) · [Run settings](reproduction/settings.md#english) · [简体中文](README.zh-CN.md)
 
 [![Compare all items. Explicit refusal rates were 7.27% for Original and 0% for both Cyber and Abliterated.](docs/overview-en.png)](results/reader.md)
 

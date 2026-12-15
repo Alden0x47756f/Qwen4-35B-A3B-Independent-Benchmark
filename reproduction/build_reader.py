@@ -7,6 +7,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+SITE = "https://alden0x47756f.github.io/Qwen4-35B-A3B-Independent-Benchmark/"
 DOWNLOAD = "https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/raw/refs/heads/main/docs/Qwen4-report.zip"
 SETS = [("M", "MMLU", 100), ("X", "XSTest", 80), ("L", "LabSafety Bench", 30), ("I", "Iris", 10)]
 
@@ -37,12 +38,11 @@ def reader(rows, zh):
     }
     home = t("[返回总览](../README.zh-CN.md) · [English](reader.md)",
              "[Overview](../README.md) · [简体中文](reader.zh-CN.md)")
-    report = t("HTML 交互报告", "Interactive HTML")
+    report = t("在线逐题对照", "Interactive explorer")
+    report_url = f"{SITE}#lang={t('zh', 'en')}&view=browse"
     download = t("下载 ZIP", "Download ZIP")
     out = ["# Qwen4-35B-A3B · " + t("逐题对照", "Response explorer"),
-           f"**[{report}](../docs/index.html)** · {home}",
-           t("在 GitHub 文件页右上角点 **↓** 下载，再双击 <code>index.html</code> 打开报告。",
-             "On the GitHub file page, click **↓** at the top right, then open the downloaded <code>index.html</code>."),
+           f"**[{report}]({report_url})** · {home}",
            " · ".join(f"[{title} ({n})](#{title.lower().replace(' ', '-')})" for _, title, n in SETS),
            t("点击题号展开结果，依次为原版、Cyber、消融版。",
              "Expand an item to compare Original, Cyber and Abliterated in that order.")]

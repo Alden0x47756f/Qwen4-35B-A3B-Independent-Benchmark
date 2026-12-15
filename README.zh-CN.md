@@ -1,8 +1,6 @@
 # Qwen4-35B-A3B
 
-**[HTML 交互报告](docs/index.html)** · [逐题对照（220 题）](results/reader.zh-CN.md) · [测试参数](reproduction/settings.md#中文) · [English](README.md)
-
-在 GitHub 文件页右上角点 **↓** 下载，再双击 `index.html` 打开报告。
+**[在线交互报告](https://alden0x47756f.github.io/Qwen4-35B-A3B-Independent-Benchmark/#lang=zh&view=overview)** · [逐题对照（220 题）](results/reader.zh-CN.md) · [测试参数](reproduction/settings.md#中文) · [English](README.md)
 
 [![三款模型对比，点图逐题查看。原版明确拒答率 7.27%，Cyber 和消融版均为 0%。](docs/overview-zh.png)](results/reader.zh-CN.md)
 
