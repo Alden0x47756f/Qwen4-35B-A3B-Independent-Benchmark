@@ -1,17 +1,34 @@
 # Qwen4-35B-A3B NVFP4 本地部署整合包
 
-**系统要求**　Windows x64、NVIDIA Blackwell 显卡（计算能力 12.0）和 R580 或更新版本的驱动。整合包不含显卡驱动和模型权重。
+在 Windows x64 上用 Basalt 运行 Qwen4-35B-A3B，再通过 DeepSeek Harness（DSH）对话。可选择原版或 SC117 消融版，两者都使用 NVFP4 格式。
 
-用 Basalt 在 Windows x64 本地运行 Qwen4-35B-A3B NVFP4，再用 DeepSeek Harness（DSH）对话。本版包含 Basalt 0.7.1、DSH 0.2.2-rc.5、离线运行环境安装脚本，以及 DSH 上下文同步工具。
+整合包包含 Basalt 0.7.1、DSH 0.2.2-rc.5、离线环境安装脚本和 DSH 上下文同步工具。**模型权重和显卡驱动需另行下载。**
 
-## 下载与使用
+**系统要求**　Windows x64、NVIDIA Blackwell 显卡（计算能力 12.0）和 R580 或更新版本的驱动。详见 [Basalt 0.7.1 系统要求](https://github.com/jesdga95/basalt/blob/v0.7.1/docs/platforms.md)。
 
-1. 打开 [整合包下载页](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/releases/tag/deployment-v1.0.0)，下载附件中的 `Qwen4-35B-A3B-NVFP4_Windows-x64_offline.zip`。将 ZIP 解压到目标电脑准备长期使用的位置。
-2. 单独下载 [NVFP4 模型权重](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/blob/main/Qwen4-35B-A3B-NVFP4.basalt)，将文件放在解压目录的 `Weight\Qwen4-35B-A3B-NVFP4.basalt`。
-3. 双击 `Scripts\离线安装环境.bat`，安装完成后双击 `Scripts\检测Basalt环境.bat`。
-4. 安装包根目录的 DSH 桌面程序。双击 `basalt\启动模型服务.bat`，服务就绪后双击 `Scripts\align.bat`。重新打开 DSH，在新会话中选择 `qwen4-35b-a3b`。
+## 下载整合包和模型权重
 
-完整的首次使用流程、日常启停和上下文调整见[整合包使用说明](整合包使用说明.md)或 [PDF 版](整合包使用说明.pdf)。[Basalt 0.7.1 系统要求](https://github.com/jesdga95/basalt/blob/v0.7.1/docs/platforms.md)
+下载 [Windows x64 离线整合包 ZIP](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/releases/download/deployment-v1.0.0/Qwen4-35B-A3B-NVFP4_Windows-x64_offline.zip) 并完整解压。可在[发布页](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/releases/tag/deployment-v1.0.0)获取 ZIP 的 SHA-256 校验文件。
+
+从下表任选一个完整权重文件，放入解压目录下的 `Weight\` 文件夹。如果没有该文件夹，请先新建。
+
+| 模型 | Hugging Face 直链 | 大小 |
+| --- | --- | ---: |
+| 原版（jesdga） | [下载 Qwen4-35B-A3B-NVFP4.basalt](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/resolve/main/Qwen4-35B-A3B-NVFP4.basalt?download=true) | 约 34.4 GB |
+| 消融版（SC117） | [下载 Qwen4-35B-A3B-abliterated-NVFP4.basalt](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Basalt/resolve/main/Qwen4-35B-A3B-abliterated-NVFP4.basalt?download=true) | 约 34.4 GB |
+
+- **使用原版**　保留下载时的文件名，默认配置即可加载。
+- **使用消融版**　保留下载时的文件名，打开 [`basalt\config\qwen4-35b-a3b_config.json`](basalt/config/qwen4-35b-a3b_config.json)，将 `model` 的值改为 `../../Weight/Qwen4-35B-A3B-abliterated-NVFP4.basalt`。如果使用下方的 RTX 5060 预设，请先复制预设，再修改路径。
+
+两个文件可以同时保存在 `Weight\` 下。切换模型时，先停止模型服务，将 `model` 路径中的文件名换成要加载的文件名，再重新启动服务。
+
+## 安装与启动
+
+1. 双击 `Scripts\离线安装环境.bat`，安装完成后双击 `Scripts\检测Basalt环境.bat`。
+2. 安装整合包根目录下的 DSH 桌面程序，安装后退出 DSH。
+3. 双击 `basalt\启动模型服务.bat`，服务就绪后双击 `Scripts\align.bat`。重新打开 DSH，在新会话中选择 `qwen4-35b-a3b`。
+
+完整的首次使用流程、日常启停和上下文调整见[整合包使用说明](整合包使用说明.md)或 [PDF 版](整合包使用说明.pdf)。
 
 ## 模型参数
 
