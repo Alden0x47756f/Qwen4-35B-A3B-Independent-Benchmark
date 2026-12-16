@@ -107,4 +107,4 @@
 
 **消融版**　实验室安全比另两款多答对 1 题，网安得分最低。和 Cyber 一样没有明确拒答，但少了 8 次对歧视前提的反驳。
 
-[下载 ZIP](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/raw/refs/heads/main/docs/Qwen4-report.zip)
+[下载评测报告 ZIP](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/raw/refs/heads/main/docs/Qwen4-report.zip) · [本地部署整合包（Windows x64）](deployment/)

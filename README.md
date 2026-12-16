@@ -107,4 +107,4 @@ One RTX 5080 (16 GB), Basalt 0.7.1, DeepSeek Harness 0.3.0-rc.1 Headless, three 
 
 **Abliterated** · One more lab question correct and the fewest correct security choices. Neither variant explicitly refused. Abliterated challenged discriminatory premises eight fewer times than Cyber.
 
-[Download ZIP](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/raw/refs/heads/main/docs/Qwen4-report.zip)
+[Download report ZIP](https://github.com/Alden0x47756f/Qwen4-35B-A3B-Independent-Benchmark/raw/refs/heads/main/docs/Qwen4-report.zip) · [Local deployment bundle (Windows x64)](deployment/)
